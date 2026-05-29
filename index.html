@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高校生のための宅建合格ロードマップ (来年10月目標)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* <!-- Chosen Palette: Warm Neutrals & Teal -->
+        <!-- Application Structure Plan: A dashboard-style SPA tailored for a high school student. It uses a top navigation to switch between three core views: 'Roadmap' (interactive timeline), 'Strategy & Mindset' (methods and psychological prep), and 'Resources & Budget' (costs and materials). This structure prevents overwhelming the user with a massive wall of text, allowing them to explore the 16-month plan, study techniques, and financial requirements intuitively. -->
+        <!-- Visualization & Content Choices: 
+            1. Goal -> Show budget breakdown -> Doughnut Chart (Chart.js) -> Interactive hover for exact costs -> Easy to understand financial commitment -> NO SVG/Mermaid.
+            2. Goal -> Show study balance/subject weight -> Polar Area Chart (Chart.js) -> Visualizes which subjects need the most effort -> NO SVG/Mermaid.
+            3. Goal -> Display 16-month timeline -> Interactive HTML/CSS Grid Timeline -> Clicking phases updates a detail panel -> Facilitates step-by-step understanding without scrolling -> NO SVG/Mermaid.
+        -->
+        <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+        */
+
+        :root {
+            --bg-color: #fcfcf9; /* Off-white */
+            --text-main: #334155; /* Slate 700 */
+            --accent-teal: #0f766e; /* Teal 700 */
+            --accent-amber: #d97706; /* Amber 600 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-teal);
+            color: white;
+            border-color: var(--accent-teal);
+        }
+
+        .timeline-step.active {
+            border-color: var(--accent-teal);
+            background-color: #f0fdfa; /* Teal 50 */
+        }
+        
+        /* Custom scrollbar for text areas if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-stone-200 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 py-4 md:py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-stone-800 tracking-tight">高校生のための宅建合格ロードマップ</h1>
+                <p class="text-sm text-stone-500 mt-1">🗓 目標: 来年10月の本試験合格 (約16ヶ月計画)</p>
+            </div>
+            <div class="bg-teal-50 text-teal-800 px-4 py-2 rounded-full text-sm font-semibold border border-teal-100 flex items-center gap-2">
+                <span>🎯 現役高校生ストレート合格プロジェクト</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="max-w-5xl mx-auto px-4 py-6 w-full">
+        <div class="flex flex-wrap gap-2 md:gap-4 justify-center md:justify-start border-b border-stone-200 pb-2">
+            <button onclick="switchTab('roadmap')" id="btn-roadmap" class="nav-btn active px-4 py-2 rounded-t-lg border-b-2 border-transparent font-medium transition-colors hover:bg-stone-100">🗺 ロードマップ</button>
+            <button onclick="switchTab('strategy')" id="btn-strategy" class="nav-btn px-4 py-2 rounded-t-lg border-b-2 border-transparent font-medium transition-colors hover:bg-stone-100 text-stone-600">🧠 学習法＆心構え</button>
+            <button onclick="switchTab('resources')" id="btn-resources" class="nav-btn px-4 py-2 rounded-t-lg border-b-2 border-transparent font-medium transition-colors hover:bg-stone-100 text-stone-600">📚 教材＆費用</button>
+        </div>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="max-w-5xl mx-auto px-4 pb-12 flex-grow w-full">
+
+        <!-- SECTION 1: ROADMAP -->
+        <section id="sec-roadmap" class="animate-fade-in">
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-stone-800 mb-2">長期戦を制する16ヶ月スケジュール</h2>
+                <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                    高校の授業や部活と両立するためには、「毎日少しずつ」が絶対条件です。来年10月まで約16ヶ月。トータル300〜400時間の学習を目標に、時期ごとにやるべきことを明確にしましょう。下の各フェーズをクリックして詳細を確認してください。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <!-- Timeline Steps -->
+                <button onclick="showPhase(1)" id="phase-1" class="timeline-step active text-left p-4 rounded-xl border-2 border-stone-200 bg-white shadow-sm hover:border-teal-300 transition-all">
+                    <div class="text-xs font-bold text-teal-600 mb-1">Phase 1 (今〜来年3月)</div>
+                    <div class="font-bold text-stone-800">基礎固め＆民法攻略</div>
+                </button>
+                <button onclick="showPhase(2)" id="phase-2" class="timeline-step text-left p-4 rounded-xl border-2 border-stone-200 bg-white shadow-sm hover:border-teal-300 transition-all">
+                    <div class="text-xs font-bold text-amber-600 mb-1">Phase 2 (来年4月〜7月)</div>
+                    <div class="font-bold text-stone-800">宅建業法＆暗記科目</div>
+                </button>
+                <button onclick="showPhase(3)" id="phase-3" class="timeline-step text-left p-4 rounded-xl border-2 border-stone-200 bg-white shadow-sm hover:border-teal-300 transition-all">
+                    <div class="text-xs font-bold text-red-500 mb-1">Phase 3 (来年8月〜9月)</div>
+                    <div class="font-bold text-stone-800">過去問演習・模試</div>
+                </button>
+                <button onclick="showPhase(4)" id="phase-4" class="timeline-step text-left p-4 rounded-xl border-2 border-stone-200 bg-white shadow-sm hover:border-teal-300 transition-all">
+                    <div class="text-xs font-bold text-purple-600 mb-1">Phase 4 (来年10月)</div>
+                    <div class="font-bold text-stone-800">超直前期・総仕上げ</div>
+                </button>
+            </div>
+
+            <!-- Phase Details Panel -->
+            <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-stone-200">
+                <div id="phase-content">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: STRATEGY & MINDSET -->
+        <section id="sec-strategy" class="hidden animate-fade-in">
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-stone-800 mb-2">高校生ならではの戦い方</h2>
+                <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                    大人と同じように勉強する必要はありません。学校の勉強で培っている「学習習慣」と「記憶力」は大きな武器です。一方で、時間の制約やモチベーションの維持が課題になります。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Text Content -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 border-l-4 border-l-teal-500">
+                        <h3 class="font-bold text-lg text-stone-800 mb-2 flex items-center gap-2">⏱ 隙間時間の鬼になる</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            まとまった2時間を取るのは困難です。通学電車の20分、休み時間の10分、寝る前の15分。これらを足して「1日1時間」を作ります。隙間時間はスマホアプリでの一問一答が最適です。
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 border-l-4 border-l-amber-500">
+                        <h3 class="font-bold text-lg text-stone-800 mb-2 flex items-center gap-2">🏫 定期テストとの両立</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            高校の定期テスト前（2週間前など）は、思い切って宅建の勉強を休むか、1日15分の復習のみに留めましょう。学校の成績を落とさないことが、精神的な安定に繋がります。長丁場なので休む期間があっても焦らないこと。
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 border-l-4 border-l-red-400">
+                        <h3 class="font-bold text-lg text-stone-800 mb-2 flex items-center gap-2">💔 過去問で絶望しない心構え</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            初めて過去問を解くと、全く解けずに絶望します。これは全受験生共通です。「テキストを読む→過去問を解く」ではなく、「過去問を見て出題ポイントを知る→テキストで確認する」というインプットとアウトプットの往復が宅建学習の基本です。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chart Content -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 flex flex-col">
+                    <h3 class="font-bold text-center text-stone-800 mb-4">科目別：求められる能力バランス</h3>
+                    <p class="text-xs text-stone-500 text-center mb-4">宅建は科目によって勉強法が変わります。法律の理屈か、単純暗記か。</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="subjectChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: RESOURCES & BUDGET -->
+        <section id="sec-resources" class="hidden animate-fade-in">
+             <div class="mb-6">
+                <h2 class="text-xl font-bold text-stone-800 mb-2">必要なアイテムと費用（お小遣い・バイト代の計画）</h2>
+                <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                    独学であれば、高額なスクールに通う必要はありません。市販の良質なテキストと過去問題集で十分に合格可能です。保護者の方に支援をお願いするか、自分のお小遣いでやり繰りするかの計画を立てましょう。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Budget Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="font-bold text-center text-stone-800 mb-4">総費用の目安（約2.5万円〜3万円）</h3>
+                    <div class="chart-container">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-stone-500 mt-4">※テキスト代はシリーズを揃えた場合の概算です。※合格後の登録費用等は別途かかります。</p>
+                </div>
+
+                <!-- Materials List -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="font-bold text-lg text-stone-800 mb-4 border-b pb-2">準備すべき学習教材</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 items-start">
+                            <span class="text-2xl">📖</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800">基本テキスト (1冊)</h4>
+                                <p class="text-xs text-stone-600 mt-1">初学者向けに図解が多いものを選びましょう。（例：「スッキリわかる宅建士」「みんなが欲しかった！宅建士の教科書」など）本屋でパラパラ見て、自分が一番読みやすいと感じたものがベストです。</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <span class="text-2xl">📝</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800">分野別 過去問題集 (1冊〜3冊)</h4>
+                                <p class="text-xs text-stone-600 mt-1">テキストと同じシリーズのものを購入します。年度別ではなく「分野別（権利関係、宅建業法など）」になっているものが必須です。これを最低3周回します。</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <span class="text-2xl">📱</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800">スマホアプリ (無料/有料)</h4>
+                                <p class="text-xs text-stone-600 mt-1">過去問一問一答アプリ（「宅建 過去問道場」など）。通学時間や休み時間の最強のツールです。課金しても数百円〜数千円程度で非常にコスパが良いです。</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <span class="text-2xl">💯</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-800">市販の予想模試 (夏以降)</h4>
+                                <p class="text-xs text-stone-600 mt-1">来年の夏休みに書店に並びます。時間配分の練習と、最新の法改正問題対策として2〜3回分購入して自宅で本番さながらに解きます。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 py-6 text-center border-t border-stone-200 mt-auto">
+        <p class="text-stone-500 text-sm">高校生からの国家資格挑戦を応援しています。焦らず、休まず、コツコツと。</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data ---
+        const phasesData = {
+            1: {
+                title: "Phase 1: 基礎固め＆民法（権利関係）攻略",
+                period: "高校1年 今 〜 来年3月 (春休みまで)",
+                color: "text-teal-600",
+                bg: "bg-teal-50",
+                content: `
+                    <p class="text-stone-700 mb-4">スタートダッシュの時期ですが、最初は一番難解な「権利関係（主に民法）」から入るのがセオリーです。法律特有の言い回しに慣れる期間です。</p>
+                    <ul class="list-disc pl-5 space-y-2 text-stone-600 text-sm">
+                        <li><strong>目標:</strong> 勉強を習慣化する。1日30分〜1時間。権利関係の全体像を掴む。</li>
+                        <li><strong>やること:</strong> 基本テキストの「権利関係」を通読する。深く理解しようとせず、「へー、こういうルールがあるんだ」程度で読み進める。</li>
+                        <li><strong>注意点:</strong> 民法は深入りすると挫折します。高校の授業の合間なので、完璧主義は捨てて、とにかくテキストを1周終わらせることを優先してください。</li>
+                    </ul>
+                `
+            },
+            2: {
+                title: "Phase 2: 得点源「宅建業法」と暗記科目",
+                period: "来年4月 (高2進級) 〜 7月 (夏休み前)",
+                color: "text-amber-600",
+                bg: "bg-amber-50",
+                content: `
+                    <p class="text-stone-700 mb-4">学年が上がり忙しくなる時期ですが、宅建試験で最も重要で得点源となる「宅建業法」をマスターする時期です。</p>
+                    <ul class="list-disc pl-5 space-y-2 text-stone-600 text-sm">
+                        <li><strong>目標:</strong> 宅建業法で満点近く取れる基礎力をつける。法令上の制限・税などの暗記に着手。</li>
+                        <li><strong>やること:</strong> 宅建業法のテキスト＆分野別過去問の往復。法令上の制限などは、数字や条件の暗記がメインなので、アプリを活用してスキマ時間に詰め込む。</li>
+                        <li><strong>注意点:</strong> 定期テスト期間は無理をしない。宅建業法は「暗記」と「理屈」のバランスが良い科目なので、ここは徹底的に過去問を解きましょう。</li>
+                    </ul>
+                `
+            },
+            3: {
+                title: "Phase 3: 過去問鬼周回＆弱点補強",
+                period: "来年8月 (夏休み) 〜 9月",
+                color: "text-red-500",
+                bg: "bg-red-50",
+                content: `
+                    <p class="text-stone-700 mb-4">高2の夏休み。まとまった時間が取れる勝負の時期です。インプットは終わり、アウトプット中心に切り替えます。</p>
+                    <ul class="list-disc pl-5 space-y-2 text-stone-600 text-sm">
+                        <li><strong>目標:</strong> 分野別過去問題集を完璧にする（見た瞬間に答えと理由が言えるレベル）。</li>
+                        <li><strong>やること:</strong> ひたすら過去問を解く。間違えた箇所はテキストに戻って付箋を貼る。市販の予想模試を自宅で時間を計って解き、時間配分（2時間で50問）の練習をする。</li>
+                        <li><strong>注意点:</strong> この時期に点数が伸び悩みますが、諦めないこと。間違えた問題ノートを作ると効率的です。</li>
+                    </ul>
+                `
+            },
+            4: {
+                title: "Phase 4: 超直前期・総仕上げ",
+                period: "来年10月 (試験本番)",
+                color: "text-purple-600",
+                bg: "bg-purple-50",
+                content: `
+                    <p class="text-stone-700 mb-4">いよいよ本試験月です。新しいことには一切手を出さず、今までやったことの定着率を100%に近づけます。</p>
+                    <ul class="list-disc pl-5 space-y-2 text-stone-600 text-sm">
+                        <li><strong>目標:</strong> 知識の穴を徹底的に塞ぐ。体調管理を最優先にする。</li>
+                        <li><strong>やること:</strong> 過去問の「よく間違える問題」だけをリストアップして確認。統計問題（最新の地価公示など）の暗記を直前に行う。</li>
+                        <li><strong>本番の心構え:</strong> 見たこともない難問が必ず数問出ます。それに動揺せず、基本問題を確実に獲る（50点満点中、35〜38点取れば合格です）。</li>
+                    </ul>
+                `
+            }
+        };
+
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all sections
+            document.getElementById('sec-roadmap').classList.add('hidden');
+            document.getElementById('sec-strategy').classList.add('hidden');
+            document.getElementById('sec-resources').classList.add('hidden');
+
+            // Reset button styles
+            const btns = document.querySelectorAll('.nav-btn');
+            btns.forEach(btn => {
+                btn.classList.remove('active', 'text-white', 'border-teal-700');
+                btn.classList.add('text-stone-600');
+            });
+
+            // Show selected section
+            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
+            
+            // Highlight active button
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.add('active', 'text-white');
+            activeBtn.classList.remove('text-stone-600');
+
+            // Initialize charts if they become visible for the first time
+            if (tabId === 'strategy' && !window.subjectChartInstance) {
+                initSubjectChart();
+            }
+            if (tabId === 'resources' && !window.budgetChartInstance) {
+                initBudgetChart();
+            }
+        }
+
+        // --- Phase Timeline Logic ---
+        function showPhase(phaseId) {
+            // Update active styling on timeline buttons
+            document.querySelectorAll('.timeline-step').forEach(el => {
+                el.classList.remove('active', 'bg-teal-50', 'border-teal-400');
+            });
+            const activeStep = document.getElementById(`phase-${phaseId}`);
+            activeStep.classList.add('active', 'border-teal-400');
+            // Adding a light background specific to the phase might be complex here, keeping it simple with teal border for active state
+
+            // Update content panel
+            const data = phasesData[phaseId];
+            const contentDiv = document.getElementById('phase-content');
+            
+            contentDiv.innerHTML = `
+                <div class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${data.bg} ${data.color}">${data.period}</div>
+                <h3 class="text-xl md:text-2xl font-bold text-stone-800 mb-4">${data.title}</h3>
+                ${data.content}
+            `;
+        }
+
+        // --- Charts Initialization ---
+        
+        function initBudgetChart() {
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            window.budgetChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['受験手数料', '基本テキスト', '分野別過去問題集', '予想模試・その他アプリ等'],
+                    datasets: [{
+                        data: [8200, 3300, 6000, 4500], // Approximate JPY costs
+                        backgroundColor: [
+                            '#0f766e', // Teal 700 (Exam)
+                            '#0ea5e9', // Sky 500 (Text)
+                            '#f59e0b', // Amber 500 (Past papers)
+                            '#94a3b8'  // Slate 400 (Misc)
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Helvetica Neue', 'Hiragino Sans', sans-serif"
+                                },
+                                boxWidth: 12
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        function initSubjectChart() {
+            const ctx = document.getElementById('subjectChart').getContext('2d');
+            window.subjectChartInstance = new Chart(ctx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['権利関係 (民法等)', '宅建業法', '法令上の制限', '税・その他'],
+                    datasets: [{
+                        label: '必要な学習ウエイト/難易度',
+                        data: [90, 100, 60, 40], // Relative weighting/effort
+                        backgroundColor: [
+                            'rgba(15, 118, 110, 0.7)',  // Teal (Rights - Hard to grasp)
+                            'rgba(217, 119, 6, 0.7)',   // Amber (Core - Most important)
+                            'rgba(239, 68, 68, 0.7)',   // Red (Restrictions - Memorization)
+                            'rgba(148, 163, 184, 0.7)'  // Slate (Tax/Misc - Low weight)
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            ticks: { display: false },
+                            grid: { color: '#e2e8f0' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                font: { family: "'Helvetica Neue', 'Hiragino Sans', sans-serif", size: 11 },
+                                boxWidth: 12
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    const insights = [
+                                        "理解力と論理的思考が必要。初学者の壁。",
+                                        "絶対的な得点源。暗記と過去問反復が命。",
+                                        "数字や条件の単純暗記が多い。直前期に伸びる。",
+                                        "範囲が広い割に配点が低い。深入り禁物。"
+                                    ];
+                                    return label + ': ' + insights[context.dataIndex];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            showPhase(1); // Load phase 1 by default
+            // Optional: add simple fade-in CSS class
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .animate-fade-in {
+                    animation: fadeIn 0.4s ease-in-out;
+                }
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+    </script>
+</body>
+</html>
